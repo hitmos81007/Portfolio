@@ -1,93 +1,84 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail } from "lucide-react";
-import { ClientOnly } from "@/ClientOnly";
-import { HeroScene } from "./HeroScene";
-import { TypeCycle } from "./TypeCycle";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { ArrowDown, ArrowRight, Download, Mail } from "lucide-react";
 import { student } from "@/lib/portfolio-data";
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.78]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -42]);
+  const portraitOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [1, 1, 0.65]);
+  const gridOpacity = useTransform(scrollYProgress, [0, 1], [0.85, 0.15]);
+  const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden">
-      {/* 3D scene background */}
-      <div className="absolute inset-0 opacity-90">
-        <ClientOnly fallback={<div className="h-full w-full bg-aurora" />}>
-          <HeroScene />
-        </ClientOnly>
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_55%,oklch(0.09_0.005_60/0.85),transparent_70%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--background)_92%)]" />
-      </div>
+    <section ref={ref} className="portrait-hero" aria-labelledby="hero-title">
+      <div className="portrait-stage">
+        <motion.div aria-hidden="true" className="portrait-grid" style={reduceMotion ? undefined : { opacity: gridOpacity }} />
+        <div aria-hidden="true" className="portrait-stage-halo" />
+        <div className="portrait-stage-inner">
+          <div className="portrait-intro">
+            <p className="portrait-kicker"><span className="portrait-dot" /> Open to internships</p>
+            <h1 id="hero-title" className="text-gradient-gold">{student.name}</h1>
+            <p className="portrait-role">AI / ML &amp; Software Development</p>
+            <div className="portrait-rule" aria-hidden="true" />
+            <p className="portrait-location">{student.location}</p>
+          </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 pt-28 text-center">
-        <motion.div
-          initial={{ y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] uppercase tracking-[0.28em] text-gold"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--gold)] animate-twinkle" />
-          Open to internships
-        </motion.div>
+          <motion.div
+            className="portrait-motion"
+            style={reduceMotion ? undefined : { scale: portraitScale, y: portraitY, opacity: portraitOpacity }}
+          >
+            <div className="portrait-frame">
+              <div className="portrait-orbit" aria-hidden="true" />
+              <div className="portrait-viewport">
+                <img
+                  className="portrait-image"
+                  src="/images/mohit-hero.webp"
+                  alt="Portrait of Mohit S"
+                  width={420}
+                  height={530}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <div className="portrait-scanlines" aria-hidden="true" />
+                <div className="portrait-sweep" aria-hidden="true" />
+              </div>
+              <span className="portrait-marker portrait-marker-left" aria-hidden="true">01 / PROFILE</span>
+              <span className="portrait-marker portrait-marker-right" aria-hidden="true">AI · ML</span>
+            </div>
+          </motion.div>
 
-        <motion.h1
-          initial={{ y: 24 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 1.2, ease: [0.2, 0.7, 0.2, 1] }}
-          className="text-gradient-gold text-[clamp(3rem,10vw,8.5rem)] leading-[0.95]"
-        >
-          {student.name}
-        </motion.h1>
-
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
-          className="mt-6 flex min-h-[2.5rem] items-center justify-center text-lg md:text-2xl text-foreground/85"
-        >
-          <span className="font-display italic text-muted-foreground mr-3">I’m</span>
-          <TypeCycle words={student.titles} className="text-gold font-medium" />
-        </motion.div>
-
-        <motion.p
-          initial={{ y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9 }}
-          className="mt-8 max-w-xl text-sm md:text-base text-muted-foreground"
-        >
-          {student.tagline}
-        </motion.p>
-
-        <motion.div
-          initial={{ y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.1 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
-        >
-          <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.04]">
-            View projects
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </a>
-          <a href={student.resume} download className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.06]">
-            <Download className="h-4 w-4" /> Download résumé
-          </a>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[color:var(--gold)]/30 px-6 py-3 text-sm text-foreground transition hover:bg-white/[0.04]">
-            <Mail className="h-4 w-4" /> Contact me
-          </a>
-        </motion.div>
-      </div>
-
-      {/* Scroll hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 1 }}
-        className="pointer-events-none absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] text-muted-foreground"
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span>Scroll</span>
-          <span className="h-10 w-px bg-gradient-to-b from-[color:var(--gold)] to-transparent" />
+          <div className="portrait-summary">
+            <p className="portrait-kicker">Building with purpose</p>
+            <h2>Turning ideas into <em>real solutions.</em></h2>
+            <p className="portrait-description">{student.tagline}</p>
+            <div className="portrait-actions">
+              <a href="#projects" className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold px-5 py-3 text-sm font-medium text-[color:var(--ink)] shadow-gold-glow transition hover:scale-[1.03]">
+                View projects <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </a>
+              <a href={student.resume} download className="inline-flex items-center gap-2 text-sm text-foreground transition hover:text-gold">
+                <Download className="h-4 w-4" /> Download résumé
+              </a>
+              <a href="#contact" className="inline-flex items-center gap-2 text-sm text-foreground transition hover:text-gold">
+                <Mail className="h-4 w-4" /> Contact me
+              </a>
+            </div>
+          </div>
         </div>
-      </motion.div>
+
+        <div className="portrait-stage-bottom">
+          <span className="portrait-index" aria-hidden="true">01 — Introduction</span>
+          <a href="#about" className="portrait-scroll-link">
+            <ArrowDown className="h-4 w-4" /> Explore my portfolio
+          </a>
+          <div className="portrait-progress" aria-hidden="true">
+            <motion.span style={reduceMotion ? { scaleX: 1 } : { scaleX: progress }} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

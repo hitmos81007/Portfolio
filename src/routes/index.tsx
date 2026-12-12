@@ -7,7 +7,7 @@ import {
 } from "@/components/portfolio/sections";
 import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { CursorGlow } from "@/CursorGlow";
-import { ClientOnly } from "@/ClientOnly";
+import { MotionConfig } from "framer-motion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <ClientOnly fallback={<Page />}>
+    <MotionConfig reducedMotion="user">
       <SmoothScroll><Page withCursor /></SmoothScroll>
-    </ClientOnly>
+    </MotionConfig>
   );
 }
 

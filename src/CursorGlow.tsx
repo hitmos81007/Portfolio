@@ -5,7 +5,7 @@ export function CursorGlow() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
     let x = -500, y = -500;
     let tx = x, ty = y;
     const onMove = (e: MouseEvent) => { tx = e.clientX; ty = e.clientY; };
