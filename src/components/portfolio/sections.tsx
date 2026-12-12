@@ -208,7 +208,7 @@ export function Certificates() {
             <p className="mt-1 text-xs text-muted-foreground">{[c.issuer, c.date].filter(Boolean).join(" · ")}</p>
             <div className="mt-4 flex items-center justify-between">
               <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-gold">{c.cat}</span>
-              <a href={c.link} target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-gold">LinkedIn post</a>
+              <a href={c.link} target="_blank" rel="noreferrer" className="relative text-sm text-muted-foreground hover:text-gold">{c.link.startsWith("/") ? "View certificate" : "LinkedIn post"}</a>
             </div>
           </motion.div>
         ))}

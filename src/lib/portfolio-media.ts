@@ -11,6 +11,11 @@ function linkedinPost(activityId: string) {
 
 export const certificateGallery: CertificateImage[] = [
   {
+    title: "GenAI Open Agent Hackathon 2026",
+    issuer: "GenAI.Works · Participation · October 22–27, 2026",
+    image: "/certificates/genai-open-agent-hackathon-2026.webp",
+  },
+  {
     title: "Machine Learning Internship",
     issuer: "Edufyi Tech Solutions",
     image: "/certificates/edufyi-machine-learning-internship.webp",

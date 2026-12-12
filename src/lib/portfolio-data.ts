@@ -282,6 +282,13 @@ export const projects = [
 
 export const certificates = [
   {
+    "name": "GenAI Open Agent Hackathon 2026",
+    "issuer": "GenAI.Works · Certificate of Participation",
+    "date": "October 22–27, 2026",
+    "cat": "Hackathons",
+    "link": "/certificates/genai-open-agent-hackathon-2026.webp"
+  },
+  {
     "name": "AWS Solutions Architecture Job Simulation",
     "issuer": "Forage",
     "date": "January 2026",
