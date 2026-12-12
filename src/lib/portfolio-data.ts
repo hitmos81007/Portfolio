@@ -124,7 +124,7 @@ export const projects = [
     "github": "https://github.com/hitmos81007/CCTV-AI-Agent"
   },
   {
-    "title": "SatyaCall",
+    "title": "CallShield",
     "tag": "Full Stack · Verification",
     "body": "A team prototype that checks caller credentials and request authorization during suspected impersonation scams, with an evidence vault.",
     "stack": [
@@ -148,16 +148,127 @@ export const projects = [
     "github": "https://github.com/hitmos81007/LifeLink-AI"
   },
   {
-    "title": "Le Pabey’s Storefront",
-    "tag": "Full Stack · E-commerce",
-    "body": "A storefront with a shopping cart and Stripe checkout for credit and debit cards.",
+    "title": "TraffixAI",
+    "tag": "Applied AI · Smart Mobility",
+    "body": "SIH 2025 Best Idea Presentation Award. AI-powered traffic management prototype combining vehicle detection, adaptive signal control and emergency vehicle prioritization.",
     "stack": [
-      "React",
-      "Vite",
-      "Express",
-      "Stripe"
+      "Python",
+      "YOLO",
+      "OpenCV",
+      "Reinforcement Learning"
     ],
-    "github": "https://github.com/hitmos81007/Freelance-Project"
+    "github": ""
+  },
+  {
+    "title": "TalkBridge",
+    "tag": "Voice AI · Live Translation",
+    "body": "A real-device-tested Tamil–Telugu internet-call interpreter with bidirectional speech translation and live captions. Ordinary phone-call integration awaits telephony provider enablement.",
+    "stack": [
+      "Flutter",
+      "Python",
+      "FastAPI",
+      "LiveKit",
+      "Sarvam AI"
+    ],
+    "github": "https://github.com/hitmos81007/TalkBridge"
+  },
+  {
+    "title": "SentryWing",
+    "tag": "Computer Vision · Wildlife Safety",
+    "body": "SIH 2026 team project exploring a deterrence-first drone-and-dock system for human–wildlife conflict. Includes a software prototype for live wildlife detection and tracking; hardware integration remains planned.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "OpenCV",
+      "React",
+      "WebSockets"
+    ],
+    "github": "https://github.com/hitmos81007/DEADLOCK_DEFIERS"
+  },
+  {
+    "title": "LarvaLens",
+    "tag": "Computer Vision · Public Health",
+    "body": "Hackathon concept for smartphone-video screening of stagnant water, using larva-like motion tracking, confidence-based risk assessment and geotagged breeding-site maps.",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "FastAPI",
+      "React",
+      "Leaflet"
+    ],
+    "github": ""
+  },
+  {
+    "title": "CarbonSetu",
+    "tag": "AI · Sustainability",
+    "body": "Proposed MSME carbon accounting platform combining document OCR, AI-assisted emissions estimation and verifiable carbon certificates to support sustainability reporting and green financing.",
+    "stack": [
+      "OCR",
+      "Machine Learning",
+      "IoT",
+      "Blockchain"
+    ],
+    "github": ""
+  },
+  {
+    "title": "NomineeGraph",
+    "tag": "Agentic AI · FinTech",
+    "body": "A consent-first financial continuity concept that maps assets and nominees, identifies documentation gaps and prepares evidence-linked, human-approved next steps.",
+    "stack": [
+      "Multi-Agent AI",
+      "Knowledge Graphs",
+      "Document Extraction",
+      "Rules Engine"
+    ],
+    "github": ""
+  },
+  {
+    "title": "APOGEE 300",
+    "tag": "Aerospace · Systems Engineering",
+    "body": "Team lead · SEVA FIRST 2026 design proposal for a student sounding rocket with a 300-meter altitude objective, autonomous recovery and CanSat experiment. Flight performance is not yet validated.",
+    "stack": [
+      "Systems Engineering",
+      "Avionics",
+      "CanSat",
+      "Simulation"
+    ],
+    "github": ""
+  },
+  {
+    "title": "Global Travel AI Agent",
+    "tag": "Agentic AI · In Development",
+    "body": "An end-to-end travel companion concept combining global provider discovery, realistic whole-trip cost optimization, hyperlocal recommendations and dynamic itineraries with user-controlled booking.",
+    "stack": [
+      "Agentic AI",
+      "Travel APIs",
+      "Routing",
+      "Cost Optimization"
+    ],
+    "github": ""
+  },
+  {
+    "title": "LocalBite",
+    "tag": "FoodTech · In Development",
+    "body": "A street-food-first hyperlocal delivery marketplace concept connecting customers, neighborhood vendors and delivery partners through a fairer proposed commercial model.",
+    "stack": [
+      "React Native",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL"
+    ],
+    "github": ""
+  },
+  {
+    "title": "SpotterAI",
+    "tag": "Fitness AI · In Development",
+    "body": "A camera-based gym companion concept for workout planning, on-device repetition counting and form feedback, with technique guidance subject to expert validation.",
+    "stack": [
+      "MediaPipe",
+      "React",
+      "TypeScript",
+      "Supabase"
+    ],
+    "github": ""
   }
 ];
 

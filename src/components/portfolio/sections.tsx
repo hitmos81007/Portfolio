@@ -109,6 +109,7 @@ export function Skills() {
 
 /* ---------- Projects ---------- */
 export function Projects() {
+  const [pendingRepository, setPendingRepository] = useState<string | null>(null);
   return (
     <Section
       id="projects"
@@ -138,10 +139,20 @@ export function Projects() {
               ))}
             </div>
             <div className="mt-6 flex gap-3">
-              <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
-                View repository <Github className="h-3 w-3" />
-              </a>
+              {p.github ? (
+                <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
+                  View repository <Github className="h-3 w-3" />
+                </a>
+              ) : (
+                <button type="button" onClick={() => setPendingRepository(p.title)} className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
+                  View repository <Github className="h-3 w-3" />
+                </button>
+              )}
             </div>
+            {!p.github && pendingRepository === p.title && (
+              <p role="status" className="mt-2 text-xs text-muted-foreground">Repository link will be added soon.</p>
+            )}
+
           </motion.article>
         ))}
       </div>
