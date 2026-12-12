@@ -51,6 +51,14 @@ export const academics = [
   {
     "label": "Expected graduation",
     "value": "2029"
+  },
+  {
+    "label": "Class XII percentage",
+    "value": "94%"
+  },
+  {
+    "label": "Class X percentage",
+    "value": "90%"
   }
 ];
 
